@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Pradhan Mantri Jan Dhan Yojana",
+    "category": "Financial Inclusion",
+    "description": "Universal access to banking services with zero-balance accounts and direct benefit transfer enablement."
+  },
+  {
+    "title": "PM SVANidhi",
+    "category": "Micro Credit",
+    "description": "Affordable working capital loans to street vendors with incentives for digital transactions."
+  },
+  {
+    "title": "National Infrastructure Pipeline",
+    "category": "Public Investment",
+    "description": "Long-term pipeline to boost infrastructure financing and project execution across sectors."
+  },
+  {
+    "title": "Stand-Up India",
+    "category": "Entrepreneurship",
+    "description": "Bank loans for SC/ST and women entrepreneurs to support greenfield enterprises."
+  }
+]
