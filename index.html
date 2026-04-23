@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ministry of Finance, Government of India</title>
+    <meta
+      name="description"
+      content="Official-style informational website for the Ministry of Finance, Government of India."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="top-header" id="home">
+      <div class="container top-header__content">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="State Emblem of India" class="emblem" />
+        <div>
+          <p class="gov-label">Government of India</p>
+          <h1>Ministry of Finance</h1>
+          <p class="tagline">Serving fiscal responsibility, growth, and inclusion</p>
+        </div>
+        <button id="theme-toggle" class="btn btn--ghost" aria-label="Toggle dark mode">
+          🌙 Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰ Menu</button>
+        <ul id="main-menu" class="menu">
+          <li><a href="#home">Home</a></li>
+          <li class="dropdown">
+            <button class="dropdown-btn" aria-expanded="false">Departments ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="#budget">Budget</a></li>
+              <li><a href="#schemes">Schemes & Policies</a></li>
+              <li><a href="#reports">Economic Reports</a></li>
+            </ul>
+          </li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <section class="hero section">
+        <div class="container">
+          <h2>Welcome to the Ministry of Finance Portal</h2>
+          <p>
+            Access budget highlights, public schemes, economic reports, and official press releases in one place.
+          </p>
+          <a class="btn" href="#budget">Explore Budget Insights</a>
+        </div>
+      </section>
+
+      <section id="budget" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Union Budget Snapshot</h2>
+            <p>Illustrative allocation and fiscal trend indicators.</p>
+          </div>
+          <div class="grid grid--2">
+            <article class="card">
+              <h3>Sector-wise Allocation</h3>
+              <canvas id="allocationChart" aria-label="Budget allocation chart" role="img"></canvas>
+            </article>
+            <article class="card">
+              <h3>Deficit Trend (Past 5 Years)</h3>
+              <canvas id="deficitChart" aria-label="Fiscal deficit trend chart" role="img"></canvas>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="schemes" class="section section--muted">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Schemes & Policies</h2>
+            <p>Latest flagship financial inclusion and policy initiatives.</p>
+          </div>
+          <label class="search-label" for="scheme-search">Search schemes</label>
+          <input id="scheme-search" class="search-input" type="search" placeholder="Type to filter schemes..." />
+          <p id="schemes-loading" class="loading">Loading schemes...</p>
+          <div id="schemes-grid" class="grid grid--3" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Economic Reports</h2>
+            <p>Key publications and macroeconomic assessments.</p>
+          </div>
+          <div class="grid grid--3">
+            <article class="card reveal">
+              <h3>Economic Survey</h3>
+              <p>Annual analysis of economy-wide trends, reforms, and sector outlook.</p>
+              <a href="#" aria-label="Download Economic Survey">Download Summary</a>
+            </article>
+            <article class="card reveal">
+              <h3>Monthly Economic Review</h3>
+              <p>Latest updates on inflation, growth, external sector, and public finance.</p>
+              <a href="#" aria-label="View Monthly Review">View Highlights</a>
+            </article>
+            <article class="card reveal">
+              <h3>Public Debt Management Report</h3>
+              <p>Overview of borrowing strategy, debt profile, and risk management metrics.</p>
+              <a href="#" aria-label="Read Debt Management Report">Read Report</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" class="section section--muted">
+        <div class="container">
+          <div class="section-heading">
+            <h2>News & Press Releases</h2>
+            <p>Recent announcements from the Ministry.</p>
+          </div>
+          <label class="search-label" for="news-search">Search news</label>
+          <input id="news-search" class="search-input" type="search" placeholder="Type to filter news..." />
+          <p id="news-loading" class="loading">Loading news...</p>
+          <div id="news-grid" class="grid grid--3" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Contact</h2>
+            <p>Send your query to the Ministry support desk.</p>
+          </div>
+          <form id="contact-form" class="card form" novalidate>
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" required />
+              <small class="error" id="name-error"></small>
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required />
+              <small class="error" id="email-error"></small>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+              <small class="error" id="message-error"></small>
+            </div>
+            <button type="submit" class="btn">Submit</button>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Ministry of Finance</h3>
+          <p>North Block, New Delhi - 110001, India</p>
+          <p>Email: support-finance@gov.in</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#budget">Budget</a></li>
+            <li><a href="#schemes">Schemes</a></li>
+            <li><a href="#reports">Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Helpline</h4>
+          <p>+91-11-2309-XXXX</p>
+          <p>Mon - Fri, 09:00 - 18:00 IST</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Local fallback JSON so the demo works from file:// without a local server -->
+    <script id="fallback-schemes" type="application/json">
+      [
+        {
+          "title": "Pradhan Mantri Jan Dhan Yojana",
+          "category": "Financial Inclusion",
+          "description": "Universal access to banking services with zero-balance accounts and direct benefit transfer enablement."
+        },
+        {
+          "title": "PM SVANidhi",
+          "category": "Micro Credit",
+          "description": "Affordable working capital loans to street vendors with incentives for digital transactions."
+        },
+        {
+          "title": "National Infrastructure Pipeline",
+          "category": "Public Investment",
+          "description": "Long-term pipeline to boost infrastructure financing and project execution across sectors."
+        }
+      ]
+    </script>
+    <script id="fallback-news" type="application/json">
+      [
+        {
+          "title": "Finance Ministry releases monthly economic review",
+          "date": "2026-03-28",
+          "summary": "The report highlights resilience in domestic demand and continued moderation in inflation."
+        },
+        {
+          "title": "Union Budget outreach sessions held across states",
+          "date": "2026-02-15",
+          "summary": "Stakeholder consultations emphasized support for MSMEs, skilling, and green growth initiatives."
+        },
+        {
+          "title": "New digital public finance dashboard launched",
+          "date": "2026-01-09",
+          "summary": "The portal improves transparency by publishing spending and revenue indicators in accessible formats."
+        }
+      ]
+    </script>
+  </body>
+</html>
